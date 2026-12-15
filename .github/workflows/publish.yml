@@ -1,5 +1,8 @@
 name: Publish due posts
 on:
+  push:
+    branches: [main]
+    paths: ['_queue/**', '.github/workflows/publish.yml']
   schedule:
     - cron: '*/5 * * * *'
   workflow_dispatch:
