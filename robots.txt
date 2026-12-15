@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://jnarada-del.github.io/korea-arrival-guide/sitemap.xml
