@@ -1,0 +1,35 @@
+name: Publish due posts
+on:
+  schedule:
+    - cron: '*/5 * * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Move due posts from _queue to _posts
+        run: |
+          set -e
+          NOW=$(TZ=Asia/Seoul date +%Y-%m-%dT%H%M)
+          moved=0
+          mkdir -p _posts
+          for f in _queue/*.html; do
+            [ -e "$f" ] || continue
+            b=$(basename "$f")
+            ts=${b%%_*}
+            slug=${b#*_}
+            if [[ "$ts" < "$NOW" || "$ts" == "$NOW" ]]; then
+              day=${ts%%T*}
+              git mv "$f" "_posts/$day-$slug"
+              moved=1
+            fi
+          done
+          if [ "$moved" = "1" ]; then
+            git config user.name "kag-publisher"
+            git config user.email "publisher@users.noreply.github.com"
+            git commit -am "publish due posts"
+            git push
+          fi
