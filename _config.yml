@@ -7,3 +7,4 @@ permalink: /posts/:title/
 plugins:
   - jekyll-sitemap
   - jekyll-seo-tag
+future: true
