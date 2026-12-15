@@ -1,0 +1,9 @@
+title: Korea Arrival Guide
+description: Practical, source-checked guides for foreigners visiting or living in South Korea.
+url: https://jnarada-del.github.io
+baseurl: /korea-arrival-guide
+lang: en
+permalink: /posts/:title/
+plugins:
+  - jekyll-sitemap
+  - jekyll-seo-tag
